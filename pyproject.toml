@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "inriver-tools"
+version = "0.1.0"
+description = "CLI tool for managing inRiver Connect extensions"
+requires-python = ">=3.11"
+dependencies = [
+    "typer[all]>=0.12,<1",
+    "httpx>=0.27,<1",
+    "pydantic>=2.0,<3",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+inriver-tools = "inriver_tools.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/inriver_tools"]

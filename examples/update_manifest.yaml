@@ -1,0 +1,27 @@
+# Batch update manifest
+#
+# Updates settings on existing extensions.
+# Only the specified keys are changed; all other settings are left as-is.
+#
+# Settings merge order: defaults -> per-extension overrides
+
+# Optional: default overrides applied to ALL extensions.
+# Individual overrides take precedence over defaults.
+defaults:
+  setting_overrides:
+    - key: "EPI_ENDPOINT_URL"
+      value: "https://new-endpoint.example.com/api/"
+    - key: "LogLevel"
+      value: "Information"
+
+# Each entry updates an existing extension's settings.
+extensions:
+  - extension_id: "MyChannel.US"
+    setting_overrides:
+      - key: "ChannelId"
+        value: "456"
+
+  - extension_id: "MyChannel.EU"
+    setting_overrides:
+      - key: "ChannelId"
+        value: "789"

@@ -1,0 +1,54 @@
+# Batch duplication manifest
+#
+# Duplicates a source extension into multiple new extensions,
+# each with their own extensionId and setting overrides.
+#
+# Settings merge order: source settings -> defaults -> per-duplicate overrides
+# Only specify what changes; all other settings carry over from the source.
+
+source_extension_id: "MyChannel.Production"
+
+# Optional: override the packageId for all duplicates.
+# If omitted, uses the same packageId as the source extension.
+# package_id: 42
+
+# Optional: default overrides applied to ALL duplicates.
+# Individual duplicate overrides take precedence over defaults.
+defaults:
+  setting_overrides:
+    - key: "BatchSize"
+      value: "200"
+    - key: "LogLevel"
+      value: "Information"
+
+# Each entry creates a new extension.
+duplicates:
+  - new_extension_id: "MyChannel.US"
+    new_description: "US market channel"
+    setting_overrides:
+      - key: "ChannelId"
+        value: "456"
+      - key: "ApiEndpoint"
+        value: "https://us.example.com/api"
+      - key: "Market"
+        value: "US"
+
+  - new_extension_id: "MyChannel.EU"
+    new_description: "EU market channel"
+    setting_overrides:
+      - key: "ChannelId"
+        value: "789"
+      - key: "ApiEndpoint"
+        value: "https://eu.example.com/api"
+      - key: "Market"
+        value: "EU"
+
+  - new_extension_id: "MyChannel.APAC"
+    new_description: "APAC market channel"
+    setting_overrides:
+      - key: "ChannelId"
+        value: "1011"
+      - key: "ApiEndpoint"
+        value: "https://apac.example.com/api"
+      - key: "Market"
+        value: "APAC"

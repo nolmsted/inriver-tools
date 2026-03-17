@@ -1,0 +1,38 @@
+{
+  "extension": {
+    "extensionId": "MyChannel.Production",
+    "extensionType": "ChannelListener",
+    "assemblyName": "MyChannel.dll",
+    "assemblyType": "MyCompany.inRiver.Connectors.Outbound.ChannelListener",
+    "status": {
+      "isEnabled": true,
+      "isPaused": false
+    },
+    "package": {
+      "id": 42,
+      "createdDate": "2024-01-15T10:30:00Z",
+      "modifiedDate": "2024-06-01T14:00:00Z",
+      "fileName": "MyChannel.zip",
+      "version": 7
+    },
+    "extensionDescription": "Production channel listener for main website"
+  },
+  "settings": [
+    { "key": "ChannelId", "value": "123" },
+    { "key": "ApiEndpoint", "value": "https://prod.example.com/api" },
+    { "key": "BatchSize", "value": "500" },
+    { "key": "LogLevel", "value": "Warning" }
+  ],
+  "filterConfigurations": [
+    {
+      "filterType": "EntityType",
+      "configuration": ["Product", "Item"]
+    },
+    {
+      "filterType": "FieldSet",
+      "configuration": ["ProductName", "ProductNumber", "Description"]
+    }
+  ],
+  "exportedAt": "2026-03-16T12:00:00Z",
+  "sourceEnvironment": "https://apiuse.productmarketingcloud.com/api/v1.0.0"
+}
